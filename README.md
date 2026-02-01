@@ -11,3 +11,4 @@ def test_get_books_with_specific_genre_two_books  -  проверка, что м
 def test_get_books_for_children  -  проверка что метод возвращает только книги без возрастного рейтинга 
 def test_add_book_in_favorites_one_book  -  проверка что метод добавляет книгу в избранное
 def test_delete_book_from_favorites_one_book  -  проверка что метод удаляет книгу из избранного 
+def test_get_books_genre_two_books  -  проверка что метод выводит текущий словарь books_genre

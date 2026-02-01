@@ -105,3 +105,26 @@ class TestBooksCollector:
         assert 'Дюна' in collector.get_list_of_favorites_books()
         collector.delete_book_from_favorites('Дюна')
         assert 'Дюна' not in collector.get_list_of_favorites_books()
+
+    def test_get_books_genre_two_books(self):
+        collector = BooksCollector()
+        collector.add_new_book('Дюна')
+        collector.add_new_book('Незнайка')
+        collector.set_book_genre('Дюна', 'Фантастика')
+        collector.set_book_genre('Незнайка', 'Мультфильмы')
+
+        expected_books_genre = {
+        'Дюна': 'Фантастика',
+        'Незнайка': 'Мультфильмы'
+    }
+        assert collector.get_books_genre() == expected_books_genre
+
+
+    def test_get_list_of_favorites_books_one_book(self):
+        collector = BooksCollector()
+        collector.add_new_book('Книга по тестированию')
+        collector.add_book_in_favorites('Книга по тестированию')
+
+        assert collector.get_list_of_favorites_books() == ['Книга по тестированию']
+
+        
